@@ -1,0 +1,52 @@
+start: table_def+
+
+table_def: "table"i IDENT "{" member_def+ "}"
+
+member_def: column_def
+          | table_constraint
+
+column_def: IDENT data_type col_constraint* ";"
+
+data_type: base_type type_args?
+
+!base_type: "INT"i | "BIGINT"i | "VARCHAR"i | "TEXT"i | "DECIMAL"i
+          | "BOOLEAN"i | "DATE"i | "TIMESTAMP"i | "UUID"i
+
+type_args: "(" INT_LIT ("," INT_LIT)? ")"
+
+col_constraint: "PRIMARY"i "KEY"i                                  -> pk_col
+              | "NOT"i "NULL"i                                     -> not_null_col
+              | "NULL"i                                            -> null_col
+              | "UNIQUE"i                                          -> unique_col
+              | "DEFAULT"i literal                                 -> default_col
+              | "REFERENCES"i IDENT "(" IDENT ")" on_action*       -> ref_col
+
+table_constraint: "PRIMARY"i "KEY"i "(" ident_list ")" ";"         -> pk_table
+                | "UNIQUE"i "(" ident_list ")" ";"                 -> unique_table
+                | "FOREIGN"i "KEY"i "(" ident_list ")" "REFERENCES"i IDENT "(" ident_list ")" on_action* ";" -> fk_table
+
+on_action: "ON"i on_event action_type
+!on_event: "DELETE"i | "UPDATE"i
+!action_type: "CASCADE"i | "RESTRICT"i | "SET"i "NULL"i | "NO"i "ACTION"i
+
+ident_list: IDENT ("," IDENT)*
+
+!literal: STRING_LIT
+        | sign_num
+        | "TRUE"i
+        | "FALSE"i
+        | "NULL"i
+
+sign_num: SIGN? FLOAT_LIT
+        | SIGN? INT_LIT
+
+SIGN: /[+-]/
+IDENT.0: /[a-zA-Z_][a-zA-Z0-9_]*/
+FLOAT_LIT: /[0-9]+\.[0-9]+/
+INT_LIT: /[0-9]+/
+STRING_LIT: /'[^']*'/ | /"[^"]*"/
+
+COMMENT: /--[^\n]*/ | /\/\/[^\n]*/
+%ignore COMMENT
+%import common.WS
+%ignore WS
