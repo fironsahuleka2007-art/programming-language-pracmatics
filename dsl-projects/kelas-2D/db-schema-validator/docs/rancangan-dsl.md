@@ -38,12 +38,7 @@ Penyusunan *grammar* dan aturan validasi (*rules*) DSL ini merujuk pada sumber a
 3. **Konvensi Penamaan Basis Data Relasional (SQL / PostgreSQL Style Conventions)**  
    Menjadi acuan praktik terbaik (*best practice*) untuk konsistensi penamaan pengenal (*identifier*) menggunakan `snake_case` huruf kecil agar aman dari masalah *case-sensitivity* lintas DBMS.
 
-### 2.2 Argumentasi Logis Pemilihan Acuan
-* **Relevan dan netral DBMS:** Prinsip model relasional dan ISO SQL berlaku universal di hampir seluruh RDBMS modern (PostgreSQL, MySQL/MariaDB, Oracle, SQL Server), sehingga DSL tidak terikat pada keunikan satu vendor tertentu.
-* **Terukur secara statis:** Seluruh ketentuan integritas (kunci primer, kecocokan tipe data FK, konflik *constraint*, hingga graf ketergantungan tabel) dapat direpresentasikan secara formal menjadi aturan *grammar* dan *semantic analysis* yang deterministik.
-* **Berjenjang sesuai tingkat risiko:** Mengacu pada praktik *linter* basis data, pelanggaran integritas struktural diklasifikasikan sebagai **ERROR** (skema tidak valid), sedangkan pelanggaran konvensi penamaan atau indikasi awal desain kurang ideal diklasifikasikan sebagai **WARNING** atau **INFO**.
-
-### 2.3 Prinsip Acuan dan Batasan Ruang Lingkup
+### 2.2 Prinsip Acuan dan Batasan Ruang Lingkup
 
 #### Prinsip yang Dicakup (In-Scope)
 * **Uniqueness Struktur:** Nama tabel unik dalam satu skema; nama kolom unik dalam satu tabel.
